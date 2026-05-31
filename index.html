@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FileVault - Free File Downloads</title>
+<meta name="description" content="Free file downloads. No registration, no payment. Just download.">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #1a1a1a;
+  color: #d0d0d0;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 13px;
+  min-height: 100vh;
+}
+
+a { color: #5ba3d9; text-decoration: none; }
+a:hover { text-decoration: underline; color: #7dbfee; }
+
+/* ===== HEADER ===== */
+#header {
+  background: #111;
+  border-bottom: 3px solid #2a6496;
+  padding: 0;
+}
+#header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: -1px;
+}
+#logo span { color: #5ba3d9; }
+#logo small {
+  display: block;
+  font-size: 11px;
+  color: #666;
+  font-weight: normal;
+  letter-spacing: 0;
+  margin-top: 1px;
+}
+#header-stats {
+  text-align: right;
+  font-size: 11px;
+  color: #555;
+  line-height: 1.7;
+}
+#header-stats strong { color: #5ba3d9; }
+
+/* ===== NAV ===== */
+#nav {
+  background: #222;
+  border-bottom: 1px solid #333;
+}
+#nav-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+#nav a {
+  color: #aaa;
+  padding: 10px 16px;
+  display: inline-block;
+  font-size: 12px;
+  border-right: 1px solid #333;
+  transition: background 0.1s, color 0.1s;
+}
+#nav a:hover { background: #2a2a2a; color: #fff; text-decoration: none; }
+#nav a.active { color: #fff; background: #2a6496; }
+#nav .nav-sep { flex: 1; }
+#search-form {
+  display: flex;
+  gap: 0;
+  padding: 6px 0;
+}
+#search-form input {
+  background: #333;
+  border: 1px solid #444;
+  border-right: none;
+  color: #ddd;
+  padding: 5px 10px;
+  font-size: 12px;
+  width: 200px;
+  outline: none;
+  font-family: Verdana, sans-serif;
+}
+#search-form input:focus { border-color: #2a6496; background: #3a3a3a; }
+#search-form button {
+  background: #2a6496;
+  border: 1px solid #1d4f75;
+  color: #fff;
+  padding: 5px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: Verdana, sans-serif;
+}
+#search-form button:hover { background: #3a7ab8; }
+
+/* ===== LAYOUT ===== */
+#wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 20px;
+}
+
+/* ===== BREADCRUMB ===== */
+#breadcrumb {
+  grid-column: 1 / -1;
+  color: #555;
+  font-size: 11px;
+  padding: 0 0 4px;
+  border-bottom: 1px solid #2a2a2a;
+  margin-bottom: 4px;
+}
+#breadcrumb a { color: #555; }
+#breadcrumb a:hover { color: #aaa; }
+
+/* ===== MAIN CONTENT ===== */
+#main {}
+
+/* Section header */
+.section-header {
+  background: #222;
+  border: 1px solid #333;
+  border-bottom: 2px solid #2a6496;
+  padding: 8px 14px;
+  margin-bottom: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.section-header h2 {
+  font-size: 13px;
+  color: #ddd;
+  font-weight: bold;
+}
+.section-header .count {
+  font-size: 11px;
+  color: #555;
+}
+
+/* ===== FILE LIST ===== */
+#file-list {
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-top: none;
+  margin-bottom: 16px;
+}
+
+.file-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 80px 90px 110px;
+  align-items: center;
+  padding: 0;
+  border-bottom: 1px solid #272727;
+  transition: background 0.1s;
+}
+.file-row:last-child { border-bottom: none; }
+.file-row:hover { background: #242424; }
+
+.file-row.header-row {
+  background: #252525;
+  border-bottom: 1px solid #333;
+  font-size: 11px;
+  color: #555;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.file-row.header-row:hover { background: #252525; }
+
+.col-icon { padding: 10px 0 10px 12px; text-align: center; }
+.col-name { padding: 10px 12px; }
+.col-size { padding: 10px 8px; text-align: right; font-size: 11px; color: #666; font-family: 'Courier New', monospace; }
+.col-date { padding: 10px 8px; text-align: center; font-size: 11px; color: #555; }
+.col-dl { padding: 8px 12px 8px 8px; text-align: center; }
+
+.file-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.file-name { color: #c8c8c8; font-size: 13px; display: block; }
+.file-name:hover { color: #7dbfee; text-decoration: underline; }
+.file-desc { color: #555; font-size: 11px; margin-top: 2px; }
+
+.dl-count { color: #555; font-size: 10px; display: block; text-align: center; margin-top: 2px; }
+
+/* Download button */
+.btn-dl {
+  display: inline-block;
+  background: #1d4f1d;
+  border: 1px solid #2a6e2a;
+  color: #6abf6a;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: Verdana, sans-serif;
+  text-decoration: none;
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: background 0.1s;
+}
+.btn-dl:hover { background: #245924; color: #80d080; text-decoration: none; border-color: #3a8e3a; }
+.btn-dl:active { background: #1a3f1a; }
+
+/* ===== CATEGORY TABS ===== */
+#cat-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+#cat-tabs button {
+  background: #222;
+  border: 1px solid #333;
+  border-bottom: none;
+  color: #888;
+  padding: 6px 14px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: Verdana, sans-serif;
+  margin-right: 2px;
+  border-radius: 2px 2px 0 0;
+  transition: background 0.1s, color 0.1s;
+}
+#cat-tabs button:hover { background: #2a2a2a; color: #ccc; }
+#cat-tabs button.active { background: #1e1e1e; color: #fff; border-color: #333; border-bottom-color: #1e1e1e; }
+
+/* ===== PAGINATION ===== */
+#pagination {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  margin-top: 10px;
+}
+#pagination span { color: #555; font-size: 11px; margin-right: 6px; }
+#pagination a {
+  display: inline-block;
+  background: #252525;
+  border: 1px solid #333;
+  color: #888;
+  padding: 4px 9px;
+  font-size: 11px;
+  border-radius: 2px;
+}
+#pagination a:hover { background: #2a6496; border-color: #2a6496; color: #fff; text-decoration: none; }
+#pagination a.cur { background: #2a6496; border-color: #1d4f75; color: #fff; }
+
+/* ===== SIDEBAR ===== */
+#sidebar {}
+
+.sidebar-box {
+  background: #1e1e1e;
+  border: 1px solid #333;
+  margin-bottom: 14px;
+}
+.sidebar-box-title {
+  background: #252525;
+  border-bottom: 2px solid #2a6496;
+  padding: 7px 12px;
+  font-size: 12px;
+  color: #ccc;
+  font-weight: bold;
+}
+.sidebar-box-body { padding: 10px 12px; }
+
+/* Stats box */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid #282828;
+  font-size: 11px;
+}
+.stat-row:last-child { border-bottom: none; }
+.stat-label { color: #666; }
+.stat-val { color: #5ba3d9; font-weight: bold; font-family: 'Courier New', monospace; }
+
+/* Category list */
+.cat-list { list-style: none; }
+.cat-list li {
+  border-bottom: 1px solid #282828;
+  padding: 5px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cat-list li:last-child { border-bottom: none; }
+.cat-list a { font-size: 12px; color: #aaa; }
+.cat-list a:hover { color: #5ba3d9; }
+.cat-badge {
+  background: #252525;
+  border: 1px solid #333;
+  color: #555;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-family: 'Courier New', monospace;
+}
+
+/* Recent uploads */
+.recent-item {
+  padding: 6px 0;
+  border-bottom: 1px solid #282828;
+}
+.recent-item:last-child { border-bottom: none; }
+.recent-item a { color: #aaa; font-size: 11px; display: block; }
+.recent-item a:hover { color: #5ba3d9; }
+.recent-meta { color: #444; font-size: 10px; margin-top: 2px; }
+
+/* ===== NOTICE BOX ===== */
+.notice {
+  background: #1a2a1a;
+  border: 1px solid #2a4a2a;
+  border-left: 3px solid #3a8a3a;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: #7abf7a;
+  line-height: 1.6;
+}
+.notice strong { color: #8fd08f; }
+
+/* ===== FILE DETAIL MODAL ===== */
+#modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+#modal-overlay.open { display: flex; }
+#modal {
+  background: #1e1e1e;
+  border: 1px solid #444;
+  width: 500px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+#modal-header {
+  background: #252525;
+  border-bottom: 2px solid #2a6496;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#modal-header h3 { font-size: 13px; color: #ddd; }
+#modal-close {
+  background: #333;
+  border: 1px solid #444;
+  color: #888;
+  width: 22px; height: 22px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Verdana, sans-serif;
+}
+#modal-close:hover { background: #9b2b2b; color: #fff; border-color: #c0392b; }
+#modal-body { padding: 16px; }
+.modal-file-icon { font-size: 48px; text-align: center; padding: 10px 0 14px; }
+.modal-info-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+.modal-info-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #2a2a2a;
+  font-size: 12px;
+}
+.modal-info-table td:first-child { color: #666; width: 110px; }
+.modal-info-table td:last-child { color: #ccc; }
+.modal-desc {
+  background: #252525;
+  border: 1px solid #333;
+  padding: 10px;
+  font-size: 12px;
+  color: #aaa;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.modal-dl-btn {
+  display: block;
+  background: #1d4f1d;
+  border: 1px solid #2a6e2a;
+  color: #6abf6a;
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: Verdana, sans-serif;
+  text-decoration: none;
+  transition: background 0.1s;
+  width: 100%;
+}
+.modal-dl-btn:hover { background: #245924; color: #80d080; text-decoration: none; }
+
+/* ===== FOOTER ===== */
+#footer {
+  background: #111;
+  border-top: 1px solid #222;
+  margin-top: 20px;
+  padding: 16px 20px;
+  text-align: center;
+  font-size: 11px;
+  color: #444;
+  line-height: 1.8;
+}
+#footer a { color: #555; }
+#footer a:hover { color: #888; }
+
+/* ===== NO-JS notice ===== */
+noscript .noscript-bar {
+  background: #5a3a00;
+  border: 1px solid #8a5a00;
+  color: #ffa;
+  text-align: center;
+  padding: 8px;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  #wrapper { grid-template-columns: 1fr; }
+  #sidebar { display: none; }
+  .col-date, .col-size { display: none; }
+  .file-row { grid-template-columns: 36px 1fr 110px; }
+}
+</style>
+</head>
+<body>
+
+<noscript><div class="noscript-bar">JavaScript is disabled. Downloads still work, but some features may not function.</div></noscript>
+
+<!-- HEADER -->
+<div id="header">
+  <div id="header-inner">
+    <div id="logo">
+      File<span>Vault</span>
+      <small>Free file downloads — no registration needed</small>
+    </div>
+    <div id="header-stats">
+      Total files: <strong id="stat-total">0</strong> &nbsp;|&nbsp;
+      Total downloads: <strong id="stat-dl">0</strong><br>
+      Hosted on GitHub Pages &nbsp;|&nbsp; 100% Free
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div id="nav">
+  <div id="nav-inner">
+    <a href="#" class="active" onclick="showCat('all');return false;">Home</a>
+    <a href="#" onclick="showCat('software');return false;">Software</a>
+    <a href="#" onclick="showCat('docs');return false;">Documents</a>
+    <a href="#" onclick="showCat('media');return false;">Media</a>
+    <a href="#" onclick="showCat('other');return false;">Other</a>
+    <span class="nav-sep"></span>
+    <form id="search-form" onsubmit="doSearch(event)">
+      <input type="text" id="search-input" placeholder="Search files...">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</div>
+
+<!-- WRAPPER -->
+<div id="wrapper">
+
+  <div id="breadcrumb">
+    <a href="#">Home</a> &rsaquo; <span id="breadcrumb-cur">All Files</span>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main">
+
+    <div class="notice">
+      <strong>Welcome!</strong> All files are free to download. No account needed. Click any file name or the Download button to get started.
+    </div>
+
+    <!-- Category tabs -->
+    <div id="cat-tabs">
+      <button class="active" onclick="filterCat('all', this)">All Files</button>
+      <button onclick="filterCat('software', this)">Software</button>
+      <button onclick="filterCat('docs', this)">Documents</button>
+      <button onclick="filterCat('media', this)">Media</button>
+      <button onclick="filterCat('other', this)">Other</button>
+    </div>
+
+    
+    <!-- File list -->
+    <div class="section-header">
+      <h2 id="list-title">All Files</h2>
+      <span class="count" id="list-count"></span>
+    </div>
+    <div id="file-list">
+      <div class="file-row header-row">
+        <div class="col-icon"></div>
+        <div class="col-name"></div>
+        <div class="col-size">Size</div>
+        <div class="col-date">Added</div>
+        <div class="col-dl">Download</div>
+      </div>
+      <!-- Rows injected by JS -->
+    </div>
+
+
+    <div id="pagination"></div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <div id="sidebar">
+
+    <div class="sidebar-box">
+      <div class="sidebar-box-title">Site Stats</div>
+      <div class="sidebar-box-body">
+        <div class="stat-row"><span class="stat-label">Total files</span><span class="stat-val" id="sb-total">—</span></div>
+        <div class="stat-row"><span class="stat-label">Categories</span><span class="stat-val">5</span></div>
+        <div class="stat-row"><span class="stat-label">All free</span><span class="stat-val" style="color:#6abf6a">YES</span></div>
+        <div class="stat-row"><span class="stat-label">Registration</span><span class="stat-val" style="color:#bf6a6a">NO</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-box">
+      <div class="sidebar-box-title">Categories</div>
+      <div class="sidebar-box-body">
+        <ul class="cat-list" id="cat-sidebar"></ul>
+      </div>
+    </div>
+
+    <div class="sidebar-box">
+      <div class="sidebar-box-title">Recently Added</div>
+      <div class="sidebar-box-body" id="recent-sidebar"></div>
+    </div>
+
+    <div class="sidebar-box">
+      <div class="sidebar-box-body" style="font-size:11px;color:#555;line-height:1.7;">
+        Files are served directly from GitHub.<br>
+        No ads. No tracking. No login.<br><br>
+        <a href="https://github.com/Allure880" style="color:#5ba3d9;">View on GitHub &rarr;</a>
+        <a href="mailto:suhapubm@gmail.com">Menga xat yozish uchun bosing</a>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- FILE DETAIL MODAL -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div id="modal">
+    <div id="modal-header">
+      <h3 id="modal-title">File Details</h3>
+      <button id="modal-close" onclick="closeModal()">&#10005;</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div id="footer">
+  FileVault &mdash; Free File Sharing &nbsp;|&nbsp;
+  <a href="#">Home</a> &nbsp;|&nbsp;
+  <a href="#">GitHub</a> &nbsp;|&nbsp;
+  All files provided as-is. Download at your own discretion.<br>
+  Hosted on GitHub Pages. No server needed.
+</div>
+
+<script src="./script.js"></script>
+</body>
+</html>
