@@ -24,12 +24,12 @@ var FILES = [
   {
     id: 2,
     name: "Windows-RAT.rar",
-    desc: "yoriq noma!! rat file uchun biz sizga yoriq noma bera olmaymiz",
+    desc: "sizga buni tekinga bera olmaymiz",
     category: "docs",
     size: "289.323 KB",
     sizeBytes: 289.323,
     date: "28-05-2026",
-    path: "files/Windows-RAT.rar",
+    path: "",
     downloads: 0
   },
   {
