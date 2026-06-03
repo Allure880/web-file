@@ -45,13 +45,13 @@ var FILES = [
   },
   {
     id: 4,
-    name: "my-app-v1.0.exe",
-    desc: "My application version 1.0. Windows 7/8/10/11 compatible.",
+    name: "RANSOMWARE.rar",
+    desc: "RANSOMWARE",
     category: "software",
-    size: "5.1 MB",
-    sizeBytes: 5349222,
+    size: "10.738",
+    sizeBytes: 10.738,
     date: "2024-01-13",
-    path: "files/my-app-v1.0.exe",
+    path: "files/RANSOMWARE.rar",
     downloads: 0
   },
   {
